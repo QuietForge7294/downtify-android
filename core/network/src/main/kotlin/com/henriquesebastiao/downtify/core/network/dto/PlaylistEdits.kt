@@ -50,8 +50,8 @@ data class PlaylistWriteDto(
     val count: Int = 0,
     @SerialName("track_ids") val trackIds: List<String> = emptyList(),
     val previous: String? = null,
-    val added: List<String> = emptyList(),
-    val removed: List<String> = emptyList(),
+    val added: Int = 0,
+    val removed: Int = 0,
     val already: List<String> = emptyList(),
 ) {
     fun toModel() = PlaylistEditResult(

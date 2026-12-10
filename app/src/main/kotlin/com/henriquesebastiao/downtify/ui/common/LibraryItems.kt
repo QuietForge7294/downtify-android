@@ -396,6 +396,7 @@ private fun TrackMenu(track: Track, isLiked: Boolean, actions: TrackActions, col
             actions.onRemoveFromPlaylist?.let { remove ->
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.pl_remove_from_playlist)) },
+                    leadingIcon = { Icon(painterResource(DowntifyIcons.Remove), contentDescription = null) },
                     onClick = {
                         open = false
                         remove()
