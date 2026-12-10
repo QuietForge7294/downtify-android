@@ -339,7 +339,14 @@ fun CollectionScreen(
                                 isPlaying = state.isPlaying,
                                 isLiked = track.id in state.likedIds,
                                 downloaded = track.id in state.offline.downloadedIds,
-                                actions = trackActions,
+                                actions = if (state.canEditTracks) {
+                                    trackActions.copy(
+                                        onMoveToTrash = null,
+                                        onRemoveFromPlaylist = { editActions.onRemoveAt(index) },
+                                    )
+                                } else {
+                                    trackActions
+                                },
                                 modifier = row,
                             )
                         }
