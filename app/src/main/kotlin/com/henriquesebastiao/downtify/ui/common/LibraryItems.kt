@@ -302,6 +302,7 @@ data class TrackActions(
     val onMoveToTrash: ((Track) -> Unit)? = null,
     /** Opens the playlist sheet for this song; null on a server that can't edit playlists. */
     val onAddToPlaylist: ((Track) -> Unit)? = null,
+    val onRemoveFromPlaylist: (() -> Unit)? = null,
 )
 
 /** The colors of a track row's "more" button: light on the row that's playing. */
@@ -391,6 +392,15 @@ private fun TrackMenu(track: Track, isLiked: Boolean, actions: TrackActions, col
                         },
                     )
                 }
+            }
+            actions.onRemoveFromPlaylist?.let { remove ->
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.pl_remove_from_playlist)) },
+                    onClick = {
+                        open = false
+                        remove()
+                    },
+                )
             }
             actions.onMoveToTrash?.let { move ->
                 val danger = MaterialTheme.colorScheme.error
